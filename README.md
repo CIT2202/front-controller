@@ -1,25 +1,37 @@
 # The Front Controller Design Pattern (A Router)
 
-A commonly used design pattern for web applications is the _front controller_ pattern. The idea is that all requests go through a single page, a front controller.
+- Open your existing codespace (DON'T CREATE A NEW ONE) [https://github.com/codespaces](https://github.com/codespaces).
+- In the terminal enter
 
-## Why do this?
+```
+git clone https://github.com/CIT2202/front-controller
+```
 
-Usually whenever a user requests a webpage we perform common tasks such as authentication, and loading other files e.g. model files, validation functions, before executing a specific controller action. It's a good idea to just do this once and have a single place for this code.
+This will copy the contents of this repository into your codespace.
 
-## Using a Front Controller
+- From the _front-controller_ folder, open _models/film-model.php_. Change the connection settings to match your database and environment. This is the line you need to change
 
-- Download and unzip this repository.
-- Move it into the htdocs folder in XAMPP.
-- Change the database settings in _/models/film-model.php_ to match your database name, username and password.
+```
+    $conn = new PDO('mysql:host=localhost;dbname=MyDatabase', 'MyUsername', 'MyPassword');
+```
+
+You will need to change it to:
+
+```
+    $conn = new PDO('mysql:host=db;dbname=webdev', 'student', 'secret');
+```
+
 - Open _index.php_ in a web browser. Check you can view film details and add a new film. You should find that the *about*, *update* and *delete* pages don't work.
 - Notice that even when viewing the details for a film or when adding a new film, the URL still says _index.php_. This _index.php_ is our front controller.
 - Have a good look at _index.php_
 
+
 ```php
+
 //Load the models file
-require("models/film-model.php");
+require "models/film-model.php";
 //Load the controller file
-require("controllers/filmController.php");
+require "controllers/filmController.php";
 
 $action = "/";
 if (isset($_GET['action'])) {
