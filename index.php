@@ -1,8 +1,8 @@
 <?php
 //Load the models file
-require("models/film-model.php");
+require "models/film-model.php";
 //Load the controller file
-require("controllers/filmController.php");
+require "controllers/filmController.php";
 
 $action = "/";
 if (isset($_GET['action'])) {
